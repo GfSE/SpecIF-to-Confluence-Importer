@@ -1,0 +1,5 @@
+/* Forge port: a Forge frame takes its height from its content, and this app lays its content out absolutely, which
+   measures as no height at all (and the frame resets a fixed body height). Connect gave the page the whole window and
+   the macro the 500px its descriptor asked for; a minimum height on the body does the same here. */
+body.specif-importer { min-height: 860px; margin: 0; position: relative; }
+body.specif-graph { min-height: 500px; margin: 0; position: relative; }

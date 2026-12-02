@@ -1,0 +1,52 @@
+# SpecIF-to-Confluence Importer, on Forge. Ported from the Connect app's descriptor (../atlassian-connect.json).
+# Both modules keep their Connect keys. If this is ever to replace an installed copy of the Connect app, add
+#   connect:
+#     key: confluence-specif-importer
+# under "app" below, which tells Atlassian which Connect app this one succeeds.
+modules:
+  # was generalPages / specif-importer (location system.dashboard): the importer's own page, under Apps
+  confluence:globalPage:
+    - key: specif-importer
+      resource: importer
+      title: Confluence SpecIF-Importer
+      route: specif-importer
+  # was dynamicContentMacros / specif-graph: the graph of one page's relations. The importer places it on each page it
+  # creates and hands it that page's relations as the setting below (Connect read them back from a hidden paragraph).
+  macro:
+    - key: specif-graph
+      resource: graph
+      title: Confluence SpecIF-Graph
+      description: Shows the relations of the SpecIF resource on this page as a graph.
+      config:
+        parameters:
+          - identifier: relations
+            type: string
+resources:
+  - key: importer
+    path: static/importer
+  - key: graph
+    path: static/graph
+permissions:
+  # Connect asked for all of "read", "write" and "delete". Each scope below is one thing the importer does:
+  scopes:
+    - read:space:confluence              # list the spaces, find the one to import into
+    - write:space:confluence             # create the space
+    - delete:space:confluence            # "replace": delete the old space first
+    - read:content.metadata:confluence   # follow that deletion until it has finished
+    - read:page:confluence               # read the home page; find a page by title when a graph node is double-clicked
+    - write:page:confluence              # create the pages, clear the home page, put the chapters in order
+    - write:attachment:confluence        # attach the pictures in the SpecIF file
+    - read:content-details:confluence    # required by Confluence beside write:attachment for that same call
+  content:
+    # Lo-Dash templates and the Ajv schema checker compile code at run time, and AUI writes style attributes.
+    # Neither allowance opens an outside address.
+    scripts:
+      - unsafe-eval
+    styles:
+      - unsafe-inline
+app:
+  # A placeholder. Run `forge register` in this folder: it creates the app under your own Atlassian account and
+  # writes its id here.
+  id: ari:cloud:ecosystem::app/invalid-run-forge-register
+  runtime:
+    name: nodejs24.x
