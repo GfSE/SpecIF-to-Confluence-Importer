@@ -624,7 +624,7 @@ define([
                     parentID = indexNumbers[parentID].parent
                 };
                 return num + (index + 1) + " "
-            };
+            }
             else return ""
         }
 
