@@ -1,0 +1,9 @@
+{
+  "name": "specif-to-confluence-importer-forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SpecIF-to-Confluence Importer, ported from Atlassian Connect to Atlassian Forge",
+  "license": "Apache-2.0",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "@forge/bridge": "^5.0.0", "esbuild": "^0.25.0" }
+}
